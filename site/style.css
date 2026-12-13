@@ -1,6 +1,11 @@
+* {
+  font-family: Helvetica, sans-serif;
+}
+
 .card {
   position: relative;
   max-width: 600px;
+  container-type: inline-size;
 }
 
 h1 {
@@ -20,4 +25,21 @@ h1 img {
   width: 30%;
   height: auto;
   border-radius: 50%;
+}
+
+.psu {
+  position: absolute;
+  left: 76%;
+  top: 74%;
+  width: 10%;
+  height: auto;
+}
+
+.tagline {
+  position: absolute;
+  left: 6%;
+  top: 78%;
+  margin: 0;
+  font-size: 4cqw;
+  text-align: center;
 }
