@@ -1,5 +1,33 @@
-* {
-  font-family: Helvetica, sans-serif;
+@font-face {
+  font-family: "Balsamiq Sans";
+  src: url("/fonts/Balsamiq_Sans/BalsamiqSans-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Balsamiq Sans";
+  src: url("/fonts/Balsamiq_Sans/BalsamiqSans-Bold.ttf") format("truetype");
+  font-weight: bold;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Balsamiq Sans";
+  src: url("/fonts/Balsamiq_Sans/BalsamiqSans-Italic.ttf") format("truetype");
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Balsamiq Sans";
+  src: url("/fonts/Balsamiq_Sans/BalsamiqSans-BoldItalic.ttf") format("truetype");
+  font-weight: bold;
+  font-style: italic;
+  font-display: swap;
+}
+
+body {
+  font-family: "Balsamiq Sans", sans-serif;
 }
 
 .card {
@@ -26,20 +54,12 @@ h1 img {
   height: auto;
   border-radius: 50%;
 }
-
-.psu {
-  position: absolute;
-  left: 76%;
-  top: 74%;
-  width: 10%;
-  height: auto;
-}
-
 .tagline {
   position: absolute;
-  left: 6%;
+  left: 5%;
   top: 78%;
   margin: 0;
-  font-size: 4cqw;
+  font-size: 5cqw;
+  color: #202020;
   text-align: center;
 }
