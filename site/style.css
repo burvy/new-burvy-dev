@@ -1,3 +1,9 @@
+/* General */
+
+* {
+  margin: 0;
+}
+
 @font-face {
   font-family: "Balsamiq Sans";
   src: url("/fonts/Balsamiq_Sans/BalsamiqSans-Regular.ttf") format("truetype");
@@ -35,17 +41,16 @@ body {
 html {
   overscroll-behavior: none;
 }
+
+/* Card */
 .card {
   position: relative;
   max-width: 600px;
   container-type: inline-size;
 }
 
-h1 {
+.pfp-back {
   margin: 0;
-}
-
-h1 img {
   display: block;
   width: 100%;
   height: auto;
@@ -62,10 +67,32 @@ h1 img {
 }
 .tagline {
   position: absolute;
-  left: 5%;
+  left: 4%;
   top: 78%;
   margin: 0;
   font-size: 5cqw;
-  color: #202020;
+  color: #302e30;
   text-align: center;
+}
+
+/* Links */
+
+.links {
+  display: flex;
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+}
+
+.link-image {
+  display: block;
+  width: 64px;
+  height: auto;
+  border-radius: 25%;
+  transition: transform 0.2s ease;
+}
+
+.link-image:hover,
+.links a:focus-visible .link-image {
+  transform: scale(1.08);
 }
