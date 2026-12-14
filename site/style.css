@@ -28,8 +28,13 @@
 
 body {
   font-family: "Balsamiq Sans", sans-serif;
+  background-color: #d9ae88;
+  background-image: url("/images/paper.svg");
+  background-blend-mode: multiply;
 }
-
+html {
+  overscroll-behavior: none;
+}
 .card {
   position: relative;
   max-width: 600px;
@@ -44,6 +49,7 @@ h1 img {
   display: block;
   width: 100%;
   height: auto;
+  filter: drop-shadow(2px 4px 6px rgb(0 0 0 / 35%));
 }
 
 .pfp {
