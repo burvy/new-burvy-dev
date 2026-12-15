@@ -96,3 +96,16 @@ html {
 .links a:focus-visible .link-image {
   transform: scale(1.08);
 }
+
+/* Projects */
+.project {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.project img {
+  width: 160px;
+  height: auto;
+  flex-shrink: 0;
+}
