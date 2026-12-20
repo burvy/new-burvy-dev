@@ -16,10 +16,19 @@ pub struct Project {
     pub repo: Option<&'static str>,
 }
 
-pub const PROJECTS: &[Project] = &[Project {
-    name: "StatesMC Website",
-    desc: "StatesMC is a Minecraft server featuring fully animated FPS guns!",
-    link: "https://statesmc.us/",
-    back: "/images/projects/statesmc-banner.webp",
-    repo: None,
-}];
+pub const PROJECTS: &[Project] = &[
+    Project {
+        name: "StatesMC Website",
+        desc: "StatesMC is a Minecraft server featuring fully animated FPS guns!",
+        link: "https://statesmc.us/",
+        back: "/images/projects/statesmc-banner.webp",
+        repo: None,
+    },
+    Project {
+        name: "Cellular Automata",
+        desc: "Game of life. Press SPACE to pause, SCROLL to change speed, LEFT CLICK to spawn and RIGHT CLICK to kill",
+        link: "/projects/life/",
+        back: "/images/projects/life-banner.webp",
+        repo: Some("https://github.com/burvy/life-v2"),
+    },
+];
