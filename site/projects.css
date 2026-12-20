@@ -59,4 +59,18 @@
   margin: 1% 1%;
 }
 
+.project {
+  position: relative;
+}
 
+.project-repo {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  border-radius: 25%;
+}
+
+.project-repo-icon {
+  display: block;
+  border-radius: 25%;
+}

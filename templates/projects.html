@@ -14,11 +14,17 @@
       <a href="/">Home</a>
       <ul class="project-grid">
         {% for project in projects %}
-          <li>
+          <li class="project">
             <a class="project-card" href="{{ project.link }}" style="background-image: url('{{ project.back }}')">
               <h2 class="project-name">{{ project.name }}</h2>
               <p class="project-desc">{{ project.desc }}</p>
             </a>
+
+        {% if let Some(repo) = project.repo %}
+          <a class="project-repo" href="{{ repo }}" title="Open Source"><img class="project-repo-icon" src="/images/github.svg" alt="Source code available" width="48" height="48"></a>
+        {% else %}
+          <span class="project-repo" title="Closed Source"><img class="project-repo-icon" src="/images/github-closed.svg" alt="Closed source" width="48" height="48"></span>
+        {% endif %}
           </li>
         {% endfor %}
       </ul>

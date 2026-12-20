@@ -10,6 +10,10 @@ pub struct Project {
     pub link: &'static str,
     /// background image link
     pub back: &'static str,
+    /// github repo link.
+    /// Open source: Some("https://...")
+    /// Closed source: None
+    pub repo: Option<&'static str>,
 }
 
 pub const PROJECTS: &[Project] = &[Project {
@@ -17,4 +21,5 @@ pub const PROJECTS: &[Project] = &[Project {
     desc: "StatesMC is a Minecraft server featuring fully animated FPS guns!",
     link: "https://statesmc.us/",
     back: "/images/projects/statesmc-banner.webp",
+    repo: None,
 }];
