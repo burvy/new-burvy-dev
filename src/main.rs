@@ -1,12 +1,32 @@
-use axum::Router;
+mod projects;
+
+use askama::Template;
+use axum::{Router, response::Html, routing::get};
 use tower_http::services::{ServeDir, ServeFile};
 
 const LOCAL_IP: &str = "127.0.0.1:3000";
 
+#[derive(Template)]
+#[template(path = "projects.html")]
+struct ProjectsPage {
+    projects: &'static [projects::Project],
+}
+
+async fn projects_page() -> Html<String> {
+    let page = ProjectsPage {
+        projects: projects::PROJECTS,
+    };
+    Html(
+        page.render()
+            .expect("Writing out a &'static str failed somehow"),
+    )
+}
+
 #[tokio::main]
 async fn main() -> std::io::Result<()> {
     let app = Router::new()
-        .fallback_service(ServeDir::new("site").not_found_service(ServeFile::new("site/404.html")));
+        .fallback_service(ServeDir::new("site").not_found_service(ServeFile::new("site/404.html")))
+        .route("/projects", get(projects_page));
 
     let listener = tokio::net::TcpListener::bind(LOCAL_IP).await?;
     println!("listening on {}", LOCAL_IP);
