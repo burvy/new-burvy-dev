@@ -4,7 +4,7 @@ use askama::Template;
 use axum::{Router, response::Html, routing::get};
 use tower_http::services::{ServeDir, ServeFile};
 
-const LOCAL_IP: &str = "127.0.0.1:3000";
+const LISTEN_ADDR: &str = "0.0.0.0:3000";
 
 #[derive(Template)]
 #[template(path = "projects.html")]
@@ -36,8 +36,8 @@ async fn main() -> std::io::Result<()> {
             ))
             .route("/projects", get(projects_page));
 
-    let listener = tokio::net::TcpListener::bind(LOCAL_IP).await?;
-    println!("listening on {}", LOCAL_IP);
+    let listener = tokio::net::TcpListener::bind(LISTEN_ADDR).await?;
+    println!("listening on {}", LISTEN_ADDR);
 
     axum::serve(listener, app).await
 }
