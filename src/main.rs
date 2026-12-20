@@ -25,7 +25,6 @@ async fn projects_page() -> Html<String> {
 #[tokio::main]
 async fn main() -> std::io::Result<()> {
     let app = Router::new()
-        .fallback_service(ServeDir::new("site").not_found_service(ServeFile::new("site/404.html")))
         .fallback_service(
             ServeDir::new("site").fallback(
                 ServeDir::new("builds").not_found_service(ServeFile::new("site/404.html")),
