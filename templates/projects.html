@@ -5,11 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Projects</title>
     <link rel="icon" type="image/png" href="/images/404-favicon.png">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/projects.css">
   </head>
 
   <body>
     <main>
-      <h1>WIP</h1>
+      <ul class="project-grid">
+        {% for project in projects %}
+          <li>
+            <a class="project-card" href="{{ project.link }}" style="background-image: url('{{ project.back }}')">
+              <h2>{{ project.name }}</h2>
+              <p>{{ project.desc }}</p>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
     </main>
   </body>
 </html>

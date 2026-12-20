@@ -1,0 +1,67 @@
+/* Card */
+.card {
+  position: relative;
+  max-width: 600px;
+  container-type: inline-size;
+}
+
+.pfp-back {
+  margin: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(2px 4px 6px rgb(0 0 0 / 35%));
+}
+
+.pfp {
+  position: absolute;
+  left: 10%;
+  top: 10%;
+  width: 30%;
+  height: auto;
+  border-radius: 50%;
+}
+.tagline {
+  position: absolute;
+  left: 4%;
+  top: 78%;
+  margin: 0;
+  font-size: 5cqw;
+  color: #302e30;
+  text-align: center;
+}
+
+/* Links */
+
+.links {
+  display: flex;
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+}
+
+.link-image {
+  display: block;
+  width: 64px;
+  height: auto;
+  border-radius: 25%;
+  transition: transform 0.2s ease;
+}
+
+.link-image:hover,
+.links a:focus-visible .link-image {
+  transform: scale(1.08);
+}
+
+/* Projects */
+.project {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.project img {
+  width: 160px;
+  height: auto;
+  flex-shrink: 0;
+}
