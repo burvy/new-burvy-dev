@@ -31,4 +31,11 @@ pub const PROJECTS: &[Project] = &[
         back: "/images/projects/life-banner.webp",
         repo: Some("https://github.com/burvy/life-v2"),
     },
+    Project {
+        name: "Venture",
+        desc: "Singleplayer hand-drawn battle simulator",
+        link: "/projects/venture/",
+        back: "/images/projects/venture-banner.webp",
+        repo: Some("https://github.com/burvy/venture"),
+    },
 ];
