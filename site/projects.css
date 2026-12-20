@@ -14,17 +14,28 @@
 
   text-align: center;
 
-  color: white;
   text-decoration: none;
+
+  color: white;
   background-color: #808080;
   background-blend-mode: multiply;
 }
 
-.project-card:hover {
+.project-card:hover,
+.project-card:focus-visible {
   transform: scale(1.03);
-  background-color: #ffffff;
-  color: rgba(0, 0, 0, 0.0);
+
+  color: white;
+  background-color: #808080;
+
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+/* Hides the text for devices that can hover on hover */
+@media (hover: hover) {
+  .project-card {
+    color: transparent;
+    background-color: #ffffff;
+  }
 }
 
 .project-name {
