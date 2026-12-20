@@ -26,6 +26,11 @@ async fn projects_page() -> Html<String> {
 async fn main() -> std::io::Result<()> {
     let app = Router::new()
         .fallback_service(ServeDir::new("site").not_found_service(ServeFile::new("site/404.html")))
+        .fallback_service(
+            ServeDir::new("site").fallback(
+                ServeDir::new("builds").not_found_service(ServeFile::new("site/404.html")),
+            ),
+        )
         .route("/projects", get(projects_page));
 
     let listener = tokio::net::TcpListener::bind(LOCAL_IP).await?;
