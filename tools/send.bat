@@ -1,5 +1,5 @@
 @echo off
-rem Run on the PC. Sends built games to the server box: tools\send adventure life
+rem Run on the PC. Sends built projects to the server box: tools\send adventure life
 cd /d "%~dp0.."
 
 :next

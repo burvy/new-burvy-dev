@@ -1,6 +1,6 @@
 body { margin: 0; }
 canvas { display: block; }
-#game-wrapper {
+.project-wrapper {
   width: 100%;
   height: 100vh;
 }
