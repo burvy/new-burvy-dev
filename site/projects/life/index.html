@@ -10,7 +10,10 @@
     <div id="game-wrapper" class="project-wrapper"></div>
     <script type="module">
       import init, { start } from "/projects/life/life-wasm.js";
-      await init();
+      import { load } from "/projects/load.js";
+
+      const file = "/projects/life/life-wasm_bg.wasm";
+      await init({ module_or_path: await load(file) });
       start();
     </script>
   </body>

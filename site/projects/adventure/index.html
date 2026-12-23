@@ -12,7 +12,10 @@
     </div>
     <script type="module">
       import init from "/projects/adventure/adventure.js";
-      await init();
+      import { load } from "/projects/load.js";
+
+      const file = "/projects/adventure/adventure_bg.wasm";
+      await init({ module_or_path: await load(file) });
     </script>
   </body>
 </html>

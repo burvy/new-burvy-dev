@@ -3,6 +3,7 @@ mod projects;
 use askama::Template;
 use axum::{Router, response::Html, routing::get, serve::ListenerExt};
 use axum_reverse_proxy::ReverseProxy;
+use tower_http::compression::CompressionLayer;
 use tower_http::services::{ServeDir, ServeFile};
 
 const LISTEN_ADDR: &str = "0.0.0.0:3000";

@@ -12,7 +12,10 @@
     </div>
     <script type="module">
       import init from "/projects/metric-playground/app.js";
-      await init();
+      import { load } from "/projects/load.js";
+
+      const file = "/projects/metric-playground/app_bg.wasm";
+      await init({ module_or_path: await load(file) });
     </script>
   </body>
 </html>
