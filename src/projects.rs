@@ -40,7 +40,7 @@ pub const PROJECTS: &[Project] = &[
     },
     Project {
         name: "Adventure",
-        desc: "My very first bevy game! Try clicking the cash register inside the building!",
+        desc: "My very first bevy game! Try clicking the cash register inside the building! Also click and press ESC a few times until it works",
         link: "/projects/adventure/",
         back: "/images/projects/adventure-banner.webp",
         repo: Some("https://github.com/burvy/adventure"),
