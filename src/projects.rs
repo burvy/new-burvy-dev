@@ -45,4 +45,11 @@ pub const PROJECTS: &[Project] = &[
         back: "/images/projects/adventure-banner.webp",
         repo: Some("https://github.com/burvy/adventure"),
     },
+    Project {
+        name: "Metric Playground",
+        desc: "An explorer for curved spaces. 1|2|3: Spaces, F: Fly, Q|E: Vertical Flight, W|A|S|D: Move, R: Return, P: Place",
+        link: "/projects/metric-playground/",
+        back: "/images/projects/metric-playground-banner.webp",
+        repo: Some("https://github.com/burvy/metric-playground"),
+    },
 ];
