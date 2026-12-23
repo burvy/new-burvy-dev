@@ -52,4 +52,18 @@ pub const PROJECTS: &[Project] = &[
         back: "/images/projects/metric-playground-banner.webp",
         repo: Some("https://github.com/burvy/metric-playground"),
     },
+    Project {
+        name: "Sandbags",
+        desc: "An abandoned multiplayer shooter game",
+        link: "/projects/sandbags/",
+        back: "/images/projects/sandbags-banner.webp",
+        repo: None,
+    },
+    Project {
+        name: "Amity",
+        desc: "An abandoned multiplayer building game",
+        link: "/projects/amity/",
+        back: "/images/projects/amity-banner.webp",
+        repo: Some("https://github.com/burvy/amity"),
+    },
 ];

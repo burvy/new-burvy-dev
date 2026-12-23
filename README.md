@@ -9,6 +9,7 @@ My personal site! A small Rust server (Axum) sends plain HTML pages, and the pro
 | `templates/` | askama templates |
 | `site/` | pages, styles and images|
 | `builds/` | built stuff |
+| `servers/` | built servers for multiplayer projects |
 | `tools/` | [scripts](#scripts)|
 
 Run commands from the repo root
@@ -120,6 +121,28 @@ Make `site/projects/awesome-project/index.html`. Only the title and the path in 
 ```
 Copy this ^, some sites might stray but this is convention.
 
+## Multiplayer projects
+
+1. The server listens for WebSockets on `127.0.0.1` and a unique port
+
+2. Add a line in `src/main.rs`, below the other ones to let the site know the port:
+
+   ```rust
+   .merge(play("awesome-project", 5101))
+   ```
+
+3. The project connects to `/projects/awesome-project/play` on the site its page came from:
+   - `wss://burvy.dev/projects/awesome-project/play` - Deployed
+   - `ws://localhost:3000/projects/awesome-project/play` - Dev build
+
+4. Build the server and copy it into `servers/`. The name has to end in `-server.exe`:
+
+   ```powershell
+   cargo build --release -p awesome-project-server
+   copy <path to awesome-project-server.exe> Z:\Project\new-burvy-dev\servers
+   ```
+The server must be running for connecting to the server to work, obviously.
+
 ## Deploy
 
 **Here:**
@@ -142,5 +165,5 @@ git push
 | Script | Where | What |
 |---|---|---|
 | `webp.ps1` | your PC | Converts PNGs to WebP|
-| `send.bat` | your PC | Sends projects to the server PC|
-| `update.bat` | server box | Unpacks received projects, pulls, builds, then runs the server|
+| `send.bat` | your PC | Sends projects and their servers to the server PC|
+| `update.bat` | server box | Unpacks received projects, starts their servers, pulls, builds, then runs the site|

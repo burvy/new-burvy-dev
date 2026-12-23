@@ -1,7 +1,8 @@
 mod projects;
 
 use askama::Template;
-use axum::{Router, response::Html, routing::get};
+use axum::{Router, response::Html, routing::get, serve::ListenerExt};
+use axum_reverse_proxy::ReverseProxy;
 use tower_http::services::{ServeDir, ServeFile};
 
 const LISTEN_ADDR: &str = "0.0.0.0:3000";
@@ -22,6 +23,16 @@ async fn projects_page() -> Html<String> {
     )
 }
 
+/// Multiplayer projects connect to `/projects/<name>/play` on the site. This passes their
+/// messages on to the project's own server, which listens on `port` on this computer.
+fn play(name: &str, port: u16) -> Router {
+    ReverseProxy::new(
+        format!("/projects/{name}/play"),
+        format!("http://127.0.0.1:{port}"),
+    )
+    .into()
+}
+
 #[tokio::main]
 async fn main() -> std::io::Result<()> {
     if !std::path::Path::new("site").is_dir() {
@@ -34,9 +45,17 @@ async fn main() -> std::io::Result<()> {
             .fallback_service(ServeDir::new("site").fallback(
                 ServeDir::new("builds").not_found_service(ServeFile::new("site/404.html")),
             ))
-            .route("/projects", get(projects_page));
+            .route("/projects", get(projects_page))
+            .merge(play("sandbags", 5101))
+            .merge(play("amity", 5001));
 
-    let listener = tokio::net::TcpListener::bind(LISTEN_ADDR).await?;
+    let listener = tokio::net::TcpListener::bind(LISTEN_ADDR)
+        .await?
+        .tap_io(|connection| {
+            // Games send lots of tiny messages. Without this, Windows may hold them back to
+            // send several at once.
+            let _ = connection.set_nodelay(true);
+        });
     println!("listening on {}", LISTEN_ADDR);
 
     axum::serve(listener, app).await
