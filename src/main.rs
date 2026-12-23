@@ -46,6 +46,7 @@ async fn main() -> std::io::Result<()> {
                 ServeDir::new("builds").not_found_service(ServeFile::new("site/404.html")),
             ))
             .route("/projects", get(projects_page))
+            .layer(CompressionLayer::new())
             .merge(play("sandbags", 5101))
             .merge(play("amity", 5001));
 

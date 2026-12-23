@@ -12,7 +12,10 @@
     </div>
     <script type="module">
       import init from "/projects/sandbags/sandbags.js";
-      await init();
+      import { load } from "/projects/load.js";
+
+      const file = "/projects/sandbags/sandbags_bg.wasm";
+      await init({ module_or_path: await load(file) });
     </script>
   </body>
 </html>
