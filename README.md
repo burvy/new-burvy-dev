@@ -97,7 +97,9 @@ trunk build --release --filehash false --dist Z:\Project\new-burvy-dev\builds\pr
 
 ### In this repo
 
-Make `site/projects/awesome-project/index.html`. Only the title and the path in the script change from project to project:
+1. Copy this page into `site/projects/awesome-project/index.html`.
+2. Change the title and the two paths in the script.
+3. Leave `load` as it is. It downloads the project again if it arrives damaged.
 
 ```html
 <!DOCTYPE html>
@@ -114,12 +116,15 @@ Make `site/projects/awesome-project/index.html`. Only the title and the path in 
     </div>
     <script type="module">
       import init from "/projects/awesome-project/awesome-project.js";
-      await init();
+      import { load } from "/projects/load.js";
+
+      const file = "/projects/awesome-project/awesome-project_bg.wasm";
+      await init({ module_or_path: await load(file) });
     </script>
   </body>
 </html>
 ```
-Copy this ^, some sites might stray but this is convention.
+Some sites might stray but this is convention.
 
 ## Multiplayer projects
 
