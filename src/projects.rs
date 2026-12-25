@@ -66,4 +66,11 @@ pub const PROJECTS: &[Project] = &[
         back: "/images/projects/amity-banner.webp",
         repo: Some("https://github.com/burvy/amity"),
     },
+    Project {
+        name: "Primer",
+        desc: "An abandoned educational software",
+        link: "/projects/primer/",
+        back: "/images/projects/primer-banner.webp",
+        repo: Some("https://github.com/burvy/primer"),
+    },
 ];
