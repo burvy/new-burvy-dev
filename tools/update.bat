@@ -21,8 +21,8 @@ for %%f in (servers\*-server.exe) do (
 )
 
 rem The tunnel brings visitors from Cloudflare to this box. Without it, burvy.dev is down.
-tasklist /fi "imagename eq new-burvy-dev.exe" | findstr "new-burvy-dev" >nul && (
 tasklist /fi "imagename eq cloudflared.exe" | findstr "cloudflared" >nul || start "tunnel" cmd /c "for /l %%i in (0,0,1) do (cloudflared tunnel run & ping -n 6 127.0.0.1 >nul)"
+tasklist /fi "imagename eq new-burvy-dev.exe" | findstr "new-burvy-dev" >nul && (
     echo The server is already running. For new pages or code, close its window and run this again.
     pause
     exit /b
