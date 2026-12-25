@@ -69,7 +69,7 @@ pub const PROJECTS: &[Project] = &[
     Project {
         name: "Primer",
         desc: "An abandoned educational software",
-        link: "/projects/primer/",
+        link: "https://github.com/burvy/primer",
         back: "/images/projects/primer-banner.webp",
         repo: Some("https://github.com/burvy/primer"),
     },
