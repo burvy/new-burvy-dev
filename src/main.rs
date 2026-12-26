@@ -6,7 +6,7 @@ use axum_reverse_proxy::ReverseProxy;
 use tower_http::compression::CompressionLayer;
 use tower_http::services::{ServeDir, ServeFile};
 
-const LISTEN_ADDR: &str = "0.0.0.0:3000";
+const LISTEN_ADDR: &str = "127.0.0.1:3000";
 
 #[derive(Template)]
 #[template(path = "projects.html")]
