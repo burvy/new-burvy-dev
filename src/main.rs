@@ -34,6 +34,17 @@ fn play(name: &str, port: u16) -> Router {
     .into()
 }
 
+/// Projects with their own server answer `/projects/<name>/api/...` on the site. This passes
+/// those requests on to `/api/...` on the project's server, which listens on `port` on this
+/// computer.
+fn api(name: &str, port: u16) -> Router {
+    ReverseProxy::new(
+        format!("/projects/{name}/api"),
+        format!("http://127.0.0.1:{port}/api"),
+    )
+    .into()
+}
+
 #[tokio::main]
 async fn main() -> std::io::Result<()> {
     if !std::path::Path::new("site").is_dir() {
@@ -49,7 +60,8 @@ async fn main() -> std::io::Result<()> {
             .route("/projects", get(projects_page))
             .layer(CompressionLayer::new())
             .merge(play("sandbags", 5101))
-            .merge(play("amity", 5001));
+            .merge(play("amity", 5001))
+            .merge(api("primer", 5201));
 
     let listener = tokio::net::TcpListener::bind(LISTEN_ADDR)
         .await?
