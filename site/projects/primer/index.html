@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Primer</title>
+    <link rel="stylesheet" href="/projects/primer/style.css">
+    <link rel="stylesheet" href="/projects/primer/play.css">
+    <script src="/projects/primer/audio.js"></script>
+    <script src="/projects/primer/art.js"></script>
+    <script src="/projects/primer/signin.js"></script>
+  </head>
+  <body>
+    <script type="module">
+      import init from "/projects/primer/primer.js";
+      import { load } from "/projects/load.js";
+
+      const file = "/projects/primer/primer_bg.wasm";
+      await init({ module_or_path: await load(file) });
+    </script>
+  </body>
+</html>
