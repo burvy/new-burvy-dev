@@ -80,4 +80,11 @@ pub const PROJECTS: &[Project] = &[
         back: "/images/projects/shooter-banner.webp", // TODO: draw pic
         repo: None,
     },
+    Project {
+        name: "Floret",
+        desc: "Multiplayer game prototype meant for phones",
+        link: "/projects/floret/",
+        back: "/images/projects/floret-banner.webp",
+        repo: Some("https://github.com/burvy/floret"),
+    },
 ];

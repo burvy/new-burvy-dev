@@ -59,8 +59,9 @@ async fn main() -> std::io::Result<()> {
             ))
             .route("/projects", get(projects_page))
             .layer(CompressionLayer::new())
-            .merge(play("sandbags", 5101))
             .merge(play("amity", 5001))
+            .merge(play("floret", 5002))
+            .merge(play("sandbags", 5101))
             .merge(api("primer", 5201));
 
     let listener = tokio::net::TcpListener::bind(LISTEN_ADDR)
