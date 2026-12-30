@@ -70,14 +70,14 @@ pub const PROJECTS: &[Project] = &[
         name: "Primer",
         desc: "An abandoned educational software",
         link: "/projects/primer/",
-        back: "/images/projects/primer-banner.webp", // TODO: draw pic
+        back: "/images/projects/primer-banner.webp",
         repo: Some("https://github.com/burvy/primer"),
     },
     Project {
         name: "C++ Shooter",
         desc: "My very first shooter game literally ever!",
         link: "https://burvy.itch.io/game",
-        back: "/images/projects/cpp-fps-banner.webp", // TODO: draw pic
+        back: "/images/projects/cpp-fps-banner.webp",
         repo: None,
     },
     Project {
