@@ -77,7 +77,7 @@ pub const PROJECTS: &[Project] = &[
         name: "C++ Shooter",
         desc: "My very first shooter game literally ever!",
         link: "https://burvy.itch.io/game",
-        back: "/images/projects/shooter-banner.webp", // TODO: draw pic
+        back: "/images/projects/cpp-fps-banner.webp", // TODO: draw pic
         repo: None,
     },
     Project {
