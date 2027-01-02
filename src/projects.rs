@@ -28,14 +28,14 @@ pub const PROJECTS: &[Project] = &[
         name: "Statestagram",
         desc: "Social media, for StatesMC",
         link: "https://statesmc.us/news",
-        back: "/images/projects/statesmc-banner.webp",
+        back: "/images/projects/statesmc-news-banner.webp",
         repo: None,
     },
     Project {
         name: "StatesMC Map",
         desc: "A map of StatesMC, I have to have 3 things because the server is so much of my projects",
         link: "https://statesmc.us/map",
-        back: "/images/projects/statesmc-banner.webp",
+        back: "/images/projects/statesmc-map-banner.webp",
         repo: None,
     },
     Project {

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Burvy's site</title>
+    <link rel="icon" type="image/png" href="/images/pfp.png">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/home.css">
+    <link rel="stylesheet" href="/projects.css">
+  </head>
+
+  <body>
+    <main>
+      <section>
+
+        <div class="card">
+          <h1><img class="pfp-back" src="/images/intro-card.webp" alt="Hi! I'm Burvy!" width="1200" height="676"></h1>
+          <img class="pfp" src="/images/pfp.png" alt="burvy profile picture" width="128" height="128">
+          <p class="tagline">im a freshman math + cs at penn state</p>
+        </div>
+      </section>
+
+      <section class="bottom-row">
+        <ul class="links">
+
+          <li>
+            <a href="https://www.youtube.com/@burvy">
+              <img class="link-image" src="/images/youtube.svg" alt="YouTube" width="64" height="64">
+            </a>
+          </li>
+
+          <li>
+            <a href="https://github.com/burvy">
+              <img class="link-image" src="/images/github.svg" alt="GitHub" width="64" height="64">
+            </a>
+          </li>
+
+        </ul>
+
+        <a class="projects-button link-image" href="/projects">Projects Page</a>
+      </section>
+
+      <ul class="project-grid">
+        {% for project in projects %}
+          <li class="project">
+            <a class="project-card" href="{{ project.link }}" style="background-image: url('{{ project.back }}')">
+              <h2 class="project-name">{{ project.name }}</h2>
+              <p class="project-desc">{{ project.desc }}</p>
+            </a>
+
+        {% if let Some(repo) = project.repo %}
+          <a class="project-repo" href="{{ repo }}" title="Open Source"><img class="project-repo-icon" src="/images/github.svg" alt="Source code available" width="48" height="48"></a>
+        {% else %}
+          <span class="project-repo" title="Closed Source"><img class="project-repo-icon" src="/images/github-closed.svg" alt="Closed source" width="48" height="48"></span>
+        {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </main>
+  </body>
+</html>
+

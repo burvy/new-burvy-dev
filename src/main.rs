@@ -3,6 +3,7 @@ mod projects;
 use askama::Template;
 use axum::{Router, response::Html, routing::get, serve::ListenerExt};
 use axum_reverse_proxy::ReverseProxy;
+use rand::seq::IndexedRandom;
 use tower_http::compression::CompressionLayer;
 use tower_http::services::{ServeDir, ServeFile};
 
@@ -17,6 +18,22 @@ struct ProjectsPage {
 async fn projects_page() -> Html<String> {
     let page = ProjectsPage {
         projects: projects::PROJECTS,
+    };
+    Html(
+        page.render()
+            .expect("Writing out a &'static str failed somehow"),
+    )
+}
+
+#[derive(Template)]
+#[template(path = "home.html")]
+struct HomePage {
+    projects: Vec<&'static projects::Project>,
+}
+
+async fn home_page() -> Html<String> {
+    let page = HomePage {
+        projects: projects::PROJECTS.sample(&mut rand::rng(), 3).collect(),
     };
     Html(
         page.render()
@@ -57,6 +74,7 @@ async fn main() -> std::io::Result<()> {
             .fallback_service(ServeDir::new("site").fallback(
                 ServeDir::new("builds").not_found_service(ServeFile::new("site/404.html")),
             ))
+            .route("/", get(home_page))
             .route("/projects", get(projects_page))
             .layer(CompressionLayer::new())
             .merge(play("amity", 5001))
